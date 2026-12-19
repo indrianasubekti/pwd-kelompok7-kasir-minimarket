@@ -18,7 +18,7 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
 </head>
 <body>
 <h1>Form Data Produk</h1>
-<a href = produk_data.php>Lihat Daftar Produk</a>
+<a href="produk_data.php">Lihat Daftar Produk</a>
 
 <?php if ($status === "sukses") { ?>
     <p class="sukses">Data berhasil disimpan.</p>
@@ -26,7 +26,7 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
 
 <form action="produk_simpan.php" method="post">
     <label for="nama_produk">Nama Produk</label>
-    <input type="text" id="produk" name="produk">
+    <input type="text" id="nama_produk" name="nama_produk">
     <label for="harga">Harga</label>
     <input type="text" id="harga" name="harga">
     <label for="stok">Stok Barang</label>
