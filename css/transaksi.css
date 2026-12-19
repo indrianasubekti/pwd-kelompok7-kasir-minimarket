@@ -1,0 +1,30 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 24px;
+}
+
+form {
+    margin-bottom: 16px;    
+}
+
+select, input, button {
+    padding: 8px;
+    margin-right: 6px;
+}
+
+.tabel-item {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+}
+
+.tabel-item th, .tabel-item td {
+    text-align: left;
+}
+
+.kotak-total {
+    padding: 12px 16px;
+    border: 2px solid #333;
+    display: inline-block;
+    font-size: 18px;
+}
