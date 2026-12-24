@@ -9,6 +9,7 @@ CREATE TABLE users (
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     nama_lengkap VARCHAR(100) NOT NULL,
+    role VARCHAR(10) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -43,8 +44,8 @@ CREATE TABLE detail_transaksi (
 
 -- Akun awal untuk login. Username: Kasir, password: kasir123
 -- Kolom password berisi hash dari password_hash(), bukan password asli.
-INSERT INTO users (username, password, nama_lengkap, created_at) VALUES
-('Kasir', '$2y$10$jtZWzn48JAGeFPMko243NuRUPP8sjae0p0G1M6nktEl4x1q5K2LZC', 'Bella Briana', '2026-12-09 12:32:59');
+INSERT INTO users (username, password, nama_lengkap, role, created_at) VALUES
+('Kasir', '$2y$10$jtZWzn48JAGeFPMko243NuRUPP8sjae0p0G1M6nktEl4x1q5K2LZC', 'Bella Briana', 'kasir', '2026-12-09 12:32:59');
 
 
 -- Data produk
