@@ -5,10 +5,10 @@ require_once "koneksi.php";
 $id = $_GET["id"];
 
 // 1. Data utama transaksi (JOIN dengan user)
-$sql1 = "SELECT t.id_transaksi, t.tanggal, t.total, u.username
+$sql1 = "SELECT t.id, t.tanggal, t.total, u.username
          FROM transaksi t
-         JOIN user u ON t.id_user = u.id_user
-         WHERE t.id_transaksi = ?";
+         JOIN users u ON t.id_user = u.id
+         WHERE t.id = ?";
 $stmt1 = mysqli_prepare($koneksi, $sql1);
 mysqli_stmt_bind_param($stmt1, "i", $id);
 mysqli_stmt_execute($stmt1);
@@ -20,9 +20,9 @@ if (mysqli_num_rows($res1) == 0) {
 $transaksi = mysqli_fetch_assoc($res1);
 
 // 2. Rincian item (JOIN dengan produk)
-$sql2 = "SELECT p.nama_produk, p.harga, d.jumlah, d.subtotal
+$sql2 = "SELECT p.nama_produk, d.harga_satuan, d.jumlah, d.subtotal
          FROM detail_transaksi d
-         JOIN produk p ON d.id_produk = p.id_produk
+         JOIN produk p ON d.id_produk = p.id
          WHERE d.id_transaksi = ?";
 $stmt2 = mysqli_prepare($koneksi, $sql2);
 mysqli_stmt_bind_param($stmt2, "i", $id);
@@ -35,11 +35,11 @@ $res2 = mysqli_stmt_get_result($stmt2);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Nota Transaksi</title>
 </head>
 <body>
     <h2>Nota Transaksi</h2>
-    <p>No. Transaksi: <?php echo (int) $transaksi["id_transaksi"]; ?></p>
+    <p>No. Transaksi: <?php echo (int) $transaksi["id"]; ?></p>
     <p>Tanggal: <?php echo htmlspecialchars($transaksi["tanggal"]); ?></p>
     <p>Kasir: <?php echo htmlspecialchars($transaksi["username"]); ?></p>
 
@@ -55,13 +55,13 @@ $res2 = mysqli_stmt_get_result($stmt2);
     <tr>
         <td><?php echo $no++; ?></td>
         <td><?php echo htmlspecialchars($item["nama_produk"]); ?></td>
-        <td><?php echo htmlspecialchars($item["harga"]); ?></td>
+        <td><?php echo htmlspecialchars($item["harga_satuan"]); ?></td>
         <td><?php echo $item["jumlah"]; ?></td>
         <td><?php echo htmlspecialchars($item["subtotal"]); ?></td>
     </tr>
     <?php } ?>
     <tr>
-        <td><b>Total</b></td>
+        <td colspan="4"><b>Total</b></td>
         <td><b><?php echo htmlspecialchars($transaksi["total"]); ?></b></td>
     </tr>
 </table>
