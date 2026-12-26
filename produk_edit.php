@@ -12,6 +12,7 @@ mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 
 if (mysqli_num_rows($result) == 0) {
+    die("Produk tidak ditemukan.");
 }
 $data = mysqli_fetch_assoc($result);
 
