@@ -27,7 +27,7 @@ $data = mysqli_fetch_assoc($result);
 <h2>Mengedit Produk</h2>
 
 <form action="produk_update.php" method="post">
-    <input type="hidden" name="id_produk" value="<? $data["id"]; ?>">
+    <input type="hidden" name="id" value="<?= (int) $data["id"]; ?>">
 
     <label for="nama_produk">Nama Produk</label><br>
     <input type="text" id="nama_produk" name="nama_produk"
