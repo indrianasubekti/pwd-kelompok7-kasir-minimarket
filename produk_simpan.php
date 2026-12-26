@@ -1,6 +1,7 @@
 <?php
 
 require_once "koneksi.php";
+require_once "auth.php";
 
 // Hanya bisa lewat form (POST)
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {

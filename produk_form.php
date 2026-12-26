@@ -1,4 +1,6 @@
 <?php
+require_once "auth.php";
+
 $status = isset($_GET["status"]) ? $_GET["status"] : "";
 ?>
 <!DOCTYPE html>

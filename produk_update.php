@@ -1,6 +1,7 @@
 <?php
 
 require_once "koneksi.php";
+require_once "auth.php";
 
 $id            = isset($_POST["id"]) ? (int) $_POST["id"] : 0;
 $nama_produk   = isset($_POST["nama_produk"]) ? trim($_POST["nama_produk"]) : "";
