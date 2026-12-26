@@ -33,7 +33,7 @@ $hasil = mysqli_query($koneksi, $sql);
         <td><?php echo htmlspecialchars($baris["harga"]); ?></td>
         <td><?php echo htmlspecialchars($baris["stok"]); ?></td>
         <td>
-            <a href="produk_edit.php?id=<?php $baris["id"]; ?>">Edit</a>
+            <a href="produk_edit.php?id=<?php echo (int) $baris["id"]; ?>">Edit</a>
 
             <form class="inline" action="produk_hapus.php" method="post"
                   onsubmit="return confirm('Yakin ingin menghapus produk ini?');">

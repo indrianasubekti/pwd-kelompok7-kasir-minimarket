@@ -1,4 +1,6 @@
 <?php
+require_once "auth.php";
+
 $status = isset($_GET["status"]) ? $_GET["status"] : "";
 ?>
 <!DOCTYPE html>
@@ -6,15 +8,6 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
 <head>
 <meta charset="UTF-8">
 <title>Form Produk</title>
-<style>
-    body { font-family: Arial, sans-serif; margin: 40px; }
-    h1 { color: #1f3864; }
-    label { display: block; margin-top: 12px; font-weight: bold; }
-    input[type="text"], select, textarea { width: 320px; padding: 6px; }
-    button { margin-top: 16px; padding: 8px 20px; }
-    .sukses { background: #e6f4ea; border-left: 5px solid #2e7d32;
-              padding: 10px; width: 320px; }
-</style>
 </head>
 <body>
 <h1>Form Data Produk</h1>

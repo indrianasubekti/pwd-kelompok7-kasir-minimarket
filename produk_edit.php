@@ -1,6 +1,7 @@
 <?php
 
 require_once "koneksi.php";
+require_once "auth.php";
 
 $id = $_GET["id"];
 
@@ -12,6 +13,7 @@ mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 
 if (mysqli_num_rows($result) == 0) {
+    die("Produk tidak ditemukan.");
 }
 $data = mysqli_fetch_assoc($result);
 
@@ -27,7 +29,7 @@ $data = mysqli_fetch_assoc($result);
 <h2>Mengedit Produk</h2>
 
 <form action="produk_update.php" method="post">
-    <input type="hidden" name="id_produk" value="<? $data["id"]; ?>">
+    <input type="hidden" name="id" value="<?= (int) $data["id"]; ?>">
 
     <label for="nama_produk">Nama Produk</label><br>
     <input type="text" id="nama_produk" name="nama_produk"
