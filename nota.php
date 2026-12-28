@@ -36,6 +36,8 @@ $res2 = mysqli_stmt_get_result($stmt2);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nota Transaksi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/produk.css">
 </head>
 <body>
     <h2>Nota Transaksi</h2>
@@ -43,7 +45,7 @@ $res2 = mysqli_stmt_get_result($stmt2);
     <p>Tanggal: <?php echo htmlspecialchars($transaksi["tanggal"]); ?></p>
     <p>Kasir: <?php echo htmlspecialchars($transaksi["username"]); ?></p>
 
-<table border="1">
+<table>
     <tr>
         <th>No</th>
         <th>Produk</th>
@@ -66,8 +68,8 @@ $res2 = mysqli_stmt_get_result($stmt2);
     </tr>
 </table>
 
-<p>
-    <button type="button" onclick="window.print()">Cetak Nota</button>
+<p class="no-print">
+    <button type="button" class="tombol" onclick="window.print()">Cetak Nota</button>
     <a href="penjualan_data.php">Kembali ke Riwayat</a>
 </p>
 </body>

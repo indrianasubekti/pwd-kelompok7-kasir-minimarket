@@ -13,11 +13,13 @@ $hasil = mysqli_query($koneksi, $sql);
 <head>
     <meta charset="UTF-8">
     <title>Riwayat Penjualan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/produk.css">
 </head>
 <body>
     <h2>Riwayat Penjualan</h2>
-
-    <table border="1">
+    <p><a href="logout.php">Logout</a></p>
+    <table>
         <tr>
             <th>No</th>
             <th>Tanggal</th>
