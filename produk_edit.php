@@ -24,11 +24,13 @@ $data = mysqli_fetch_assoc($result);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Produk</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/produk.css">
 </head>
 <body>
 <h2>Mengedit Produk</h2>
 
-<form action="produk_update.php" method="post">
+    <form action="produk_update.php" method="post" class="form-box" onsubmit="return validasiProduk()">
     <input type="hidden" name="id" value="<?= (int) $data["id"]; ?>">
 
     <label for="nama_produk">Nama Produk</label><br>
@@ -37,17 +39,18 @@ $data = mysqli_fetch_assoc($result);
            ><br><br>
 
     <label for="harga">Harga</label><br>
-    <input type="text" id="harga" name="harga"
+    <input type="number" id="harga" name="harga"
            value="<?= htmlspecialchars($data["harga"]); ?>"
            ><br><br>
 
     <label for="stok">Stok</label><br>
-    <input type="text" id="stok" name="stok"
+    <input type="number" id="stok" name="stok"
            value="<?= htmlspecialchars($data["stok"]); ?>"
            ><br><br>
 
-    <button type="submit">Update Data</button>
+    <button type="submit" class="tombol">Update Data</button>
     <a href="produk_data.php">Kembali</a>
 </form>
+    <script src="js/validasi_produk.js"></script>
 </body>
 </html>
