@@ -19,6 +19,7 @@ $hasil = mysqli_query($koneksi, $sql);
 <body>
     <h2>Riwayat Penjualan</h2>
     <p><a href="logout.php">Logout</a></p>
+    <table>
         <tr>
             <th>No</th>
             <th>Tanggal</th>
