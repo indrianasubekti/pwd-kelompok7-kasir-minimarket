@@ -13,12 +13,14 @@ $hasil = mysqli_query($koneksi, $sql);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Produk</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/produk.css">
 </head>
 <body>
 <h2>Data Produk</h2>
-<a href="produk_form.php">+ Tambah Produk</a>
+<a href="produk_form.php" class="tambah">+ Tambah Produk</a>
 
-<table border="1">
+<table>
     <tr>
         <th>No</th>
         <th>Nama Produk</th>
@@ -38,7 +40,7 @@ $hasil = mysqli_query($koneksi, $sql);
             <form class="inline" action="produk_hapus.php" method="post"
                   onsubmit="return confirm('Yakin ingin menghapus produk ini?');">
                 <input type="hidden" name="id" value="<?php echo (int) $baris["id"]; ?>">
-                <button type="submit">Hapus</button>
+                <button type="submit" class="tombol tombol-hapus">Hapus</button>
             </form>
         </td>
     </tr>
