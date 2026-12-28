@@ -1,0 +1,17 @@
+/* Jarak link tambah dengan tabel */
+.tambah {
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+/* Tombol hapus berwarna merah */
+.tombol-hapus {
+    background-color: #c0392b;
+}
+
+/* Saat nota dicetak, sembunyikan yang tidak perlu */
+@media print {
+    .no-print, .navbar, .footer {
+        display: none;
+    }
+} 
