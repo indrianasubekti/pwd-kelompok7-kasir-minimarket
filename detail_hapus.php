@@ -1,22 +1,21 @@
 <?php
-require 'koneksi.php';
+include "koneksi.php";
 
-$id           = (int)($_GET['id'] ?? 0);
-$id_penjualan = (int)($_GET['id_penjualan'] ?? 0);
+$id_detail    = (int)($_GET['id'] ?? 0);
+$id_transaksi = (int)($_GET['id_transaksi'] ?? 0);
 
-$item = mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT id_produk, jumlah FROM detail_transaksi WHERE id = $id"));
+$item = mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT id_produk, jumlah FROM detail_transaksi WHERE id = $id_detail"));
 if ($item) {
-    $id_produk = (int)$item['id_produk'];
-    $jumlah    = (int)$item['jumlah'];
+    mysqli_query($koneksi, "UPDATE produk SET stok = stok + " . (int)$item['jumlah'] . " WHERE id = " . (int)$item['id_produk']);
+    mysqli_query($koneksi, "DELETE FROM detail_transaksi WHERE id = $id_detail");
 
-    // kembalikan stok
-    mysqli_query($koneksi, "UPDATE produk SET stok = stok + $jumlah WHERE id = $id_produk");
-
-    // hapus item detail
-    mysqli_query($koneksi, "DELETE FROM detail_transaksi WHERE id = $id");
-
-    // update total transaksi
-    mysqli_query($koneksi, "UPDATE transaksi SET total = (SELECT COALESCE(SUM(subtotal), 0) FROM detail_transaksi WHERE id_transaksi = $id_penjualan) WHERE id = $id_penjualan");
+    $sum = mysqli_fetch_assoc(mysqli_query($koneksi, "
+        SELECT COALESCE(SUM(subtotal), 0) AS total_baru
+        FROM detail_transaksi WHERE id_transaksi = $id_transaksi
+    "));
+    mysqli_query($koneksi, "UPDATE transaksi SET total = " . (int)$sum['total_baru'] . " WHERE id = $id_transaksi");
+    set_pesan("Item dihapus dan stok dikembalikan.");
 }
-header("Location: penjualan_detail.php?id=" . $id_penjualan);
+
+header("Location: penjualan_detail.php?id=" . $id_transaksi);
 exit;
