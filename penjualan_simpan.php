@@ -1,7 +1,9 @@
 <?php
+session_start();
+date_default_timezone_set("Asia/Jakarta");
 require_once "koneksi.php";
 
-$tanggal = date("Y-m-d");
+$tanggal = date("Y-m-d H:i:s");
 $id_user = isset($_SESSION['id_user']) ? (int) $_SESSION['id_user'] : 1;
 $total   = 0;
 $status  = "proses";
